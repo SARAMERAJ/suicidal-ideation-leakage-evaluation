@@ -1,0 +1,13 @@
+numpy
+pandas
+scipy
+scikit-learn
+xgboost
+statsmodels
+nltk
+ftfy
+matplotlib
+seaborn
+torch
+transformers
+jupyter
