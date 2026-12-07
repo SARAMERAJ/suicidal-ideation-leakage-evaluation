@@ -1,0 +1,9 @@
+{
+  "tweets": 1723,
+  "tweets_pos": 643,
+  "reddit_style": 94,
+  "reddit_posts": 15439,
+  "reddit_train": 12351,
+  "reddit_test": 3088,
+  "minutes": 34.0
+}

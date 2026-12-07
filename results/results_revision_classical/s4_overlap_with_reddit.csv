@@ -1,0 +1,4 @@
+Group,Texts,Exact match in Reddit (post or title),Cosine >= 0.9 with a Reddit post,Cosine >= 0.8 with a Reddit post,Median max cosine
+All tweets,1723,22,5,10,0.28427469165935537
+Reddit-style tweets,94,0,0,0,0.2708023858219649
+Other tweets,1629,22,5,10,0.2858319651051673

@@ -1,0 +1,213 @@
+Tweets used: 1,723 | potential suicide 643 (37.3%) | Reddit-style: 94 (93 labelled potential suicide)
+Reddit: 15,439 posts | training 12,351 | test 3,088 | test titles empty after cleaning: 16
+Logistic Regression  F1 0.8714 ± 0.0230 | AP 0.9437 ± 0.0169 | 12s
+Linear SVM           F1 0.8720 ± 0.0191 | AP 0.9434 ± 0.0162 | 9s
+Naive Bayes          F1 0.8557 ± 0.0151 | AP 0.9337 ± 0.0116 | 9s
+Random Forest        F1 0.8595 ± 0.0231 | AP 0.9471 ± 0.0150 | 235s
+XGBoost              F1 0.8627 ± 0.0232 | AP 0.9289 ± 0.0171 | 78s
+
+Threshold sensitivity (mean over 15 folds):
+                                                Threshold  Recall  Precision     F1  Missed  Flagged share
+Model               Rule                                                                                  
+Linear SVM          Default                         0.000   0.875      0.870  0.872  16.067          0.376
+                    F1-optimal on training          0.051   0.860      0.886  0.872  18.067          0.362
+                    Recall >= 0.95 on training     -0.387   0.943      0.700  0.803   7.333          0.504
+Logistic Regression Default                         0.500   0.877      0.867  0.871  15.867          0.378
+                    F1-optimal on training          0.535   0.865      0.883  0.873  17.400          0.366
+                    Recall >= 0.95 on training      0.254   0.946      0.708  0.809   7.000          0.499
+Naive Bayes         Default                         0.500   0.848      0.866  0.856  19.600          0.366
+                    F1-optimal on training          0.493   0.851      0.856  0.852  19.200          0.372
+                    Recall >= 0.95 on training      0.313   0.938      0.675  0.785   7.933          0.520
+Random Forest       Default                         0.500   0.785      0.951  0.860  27.600          0.309
+                    F1-optimal on training          0.372   0.864      0.891  0.877  17.533          0.362
+                    Recall >= 0.95 on training      0.133   0.954      0.637  0.763   5.933          0.560
+XGBoost             Default                         0.500   0.818      0.914  0.863  23.467          0.334
+                    F1-optimal on training          0.438   0.828      0.891  0.858  22.067          0.347
+                    Recall >= 0.95 on training      0.112   0.981      0.490  0.651   2.400          0.757
+  split  1 done (13s)
+  split  2 done (27s)
+  split  3 done (38s)
+  split  4 done (49s)
+  split  5 done (60s)
+  split  6 done (73s)
+  split  7 done (84s)
+  split  8 done (95s)
+  split  9 done (106s)
+  split 10 done (117s)
+  split 11 done (129s)
+  split 12 done (140s)
+  split 13 done (156s)
+  split 14 done (169s)
+  split 15 done (183s)
+                                                                  F1        Recall            AP       
+                                                                mean    std   mean    std   mean    std
+Design                      rho           Model                                                        
+Common test set             0.0           Logistic Regression  0.870  0.024  0.855  0.034  0.939  0.018
+                                          Linear SVM           0.868  0.022  0.853  0.032  0.939  0.017
+                                          Naive Bayes          0.818  0.020  0.813  0.029  0.905  0.015
+                                          Random Forest        0.854  0.027  0.768  0.038  0.950  0.016
+                                          XGBoost              0.856  0.022  0.795  0.031  0.924  0.018
+                            0.25          Logistic Regression  0.890  0.020  0.895  0.027  0.952  0.015
+                                          Linear SVM           0.888  0.022  0.892  0.034  0.952  0.015
+                                          Naive Bayes          0.837  0.018  0.852  0.028  0.919  0.014
+                                          Random Forest        0.893  0.022  0.835  0.033  0.964  0.012
+                                          XGBoost              0.868  0.020  0.815  0.031  0.933  0.019
+                            0.5           Logistic Regression  0.907  0.017  0.934  0.017  0.961  0.015
+                                          Linear SVM           0.907  0.016  0.932  0.020  0.962  0.015
+                                          Naive Bayes          0.849  0.012  0.884  0.026  0.933  0.013
+                                          Random Forest        0.925  0.016  0.891  0.023  0.977  0.008
+                                          XGBoost              0.881  0.023  0.837  0.035  0.940  0.016
+                            0.7           Logistic Regression  0.920  0.018  0.962  0.015  0.969  0.015
+                                          Linear SVM           0.920  0.015  0.960  0.017  0.971  0.014
+                                          Naive Bayes          0.860  0.014  0.914  0.021  0.943  0.011
+                                          Random Forest        0.951  0.010  0.940  0.014  0.986  0.005
+                                          XGBoost              0.890  0.023  0.856  0.036  0.945  0.017
+                            1.0           Logistic Regression  0.933  0.015  0.998  0.005  0.980  0.012
+                                          Linear SVM           0.934  0.014  0.998  0.003  0.984  0.013
+                                          Naive Bayes          0.876  0.014  0.959  0.019  0.959  0.010
+                                          Random Forest        0.978  0.008  0.999  0.002  0.998  0.002
+                                          XGBoost              0.902  0.019  0.877  0.029  0.954  0.016
+                            class weights Logistic Regression  0.871  0.023  0.875  0.031  0.943  0.016
+                                          Linear SVM           0.870  0.018  0.874  0.030  0.943  0.016
+                                          Naive Bayes          0.859  0.013  0.840  0.022  0.936  0.013
+                                          Random Forest        0.861  0.025  0.782  0.033  0.948  0.015
+                                          XGBoost              0.865  0.025  0.821  0.032  0.929  0.017
+Upsample before CV          before split  Logistic Regression  0.949  0.013  0.962  0.018  0.986  0.007
+                                          Linear SVM           0.950  0.012  0.960  0.016  0.987  0.007
+                                          Naive Bayes          0.908  0.014  0.916  0.021  0.972  0.006
+                                          Random Forest        0.958  0.011  0.935  0.021  0.992  0.003
+                                          XGBoost              0.914  0.013  0.871  0.019  0.966  0.008
+Original pipeline, 15 seeds before split  Logistic Regression  0.926  0.017  0.928  0.022  0.965  0.016
+                                          Linear SVM           0.944  0.014  0.957  0.016  0.982  0.006
+                                          Naive Bayes          0.894  0.013  0.907  0.020  0.960  0.012
+                                          Random Forest        0.955  0.011  0.933  0.014  0.989  0.005
+                                          XGBoost              0.925  0.015  0.893  0.024  0.971  0.009
+Logistic Regression  done (14s)
+Linear SVM           done (29s)
+Naive Bayes          done (42s)
+Random Forest        done (275s)
+XGBoost              done (404s)
+                                                          F1  Recall      AP
+Model               Condition                                               
+Linear SVM          (a) full training fold            0.8521  0.8570  0.9278
+                    (b) without Reddit-style          0.8498  0.8447  0.9263
+                    (c) without matched random texts  0.8467  0.8345  0.9250
+Logistic Regression (a) full training fold            0.8510  0.8581  0.9281
+                    (b) without Reddit-style          0.8496  0.8473  0.9254
+                    (c) without matched random texts  0.8474  0.8392  0.9253
+Naive Bayes         (a) full training fold            0.8363  0.8304  0.9177
+                    (b) without Reddit-style          0.8180  0.7568  0.9133
+                    (c) without matched random texts  0.8239  0.7952  0.9147
+Random Forest       (a) full training fold            0.8372  0.7553  0.9324
+                    (b) without Reddit-style          0.8340  0.7527  0.9291
+                    (c) without matched random texts  0.8183  0.7197  0.9308
+XGBoost             (a) full training fold            0.8394  0.7890  0.9080
+                    (b) without Reddit-style          0.8360  0.7957  0.9054
+                    (c) without matched random texts  0.8364  0.7788  0.9065
+
+Reddit-style texts: 94, potential suicide 93; predicting "potential suicide" for all of them is right for 98.9%
+
+Form-only classifier (length, case, punctuation; no words):
+                         F1        Recall       Precision            AP       
+                       mean    std   mean   std      mean    std   mean    std
+Data                                                                          
+All texts             0.639  0.029  0.686  0.04     0.599  0.026  0.705  0.030
+Without Reddit-style  0.576  0.022  0.670  0.03     0.506  0.024  0.582  0.026
+ Cosine threshold  Pairs  Texts in a pair  Pairs with different labels  Pairs both potential suicide  Pairs involving a Reddit-style text  Mean share of test texts with a near-duplicate in training
+             0.80     53               91                            0                            43                                    0                                                      0.0416
+             0.90     24               47                            0                            21                                    0                                                      0.0213
+             0.95     11               22                            0                             8                                    0                                                      0.0101
+  grouped repeat 1 done (69s)
+  grouped repeat 2 done (141s)
+  grouped repeat 3 done (221s)
+                         F1          Recall              AP        
+                       mean     std    mean     std    mean     std
+Model                                                              
+Linear SVM           0.8607  0.0226  0.8606  0.0400  0.9408  0.0175
+Logistic Regression  0.8609  0.0253  0.8642  0.0432  0.9409  0.0165
+Naive Bayes          0.8464  0.0267  0.8302  0.0446  0.9312  0.0163
+Random Forest        0.8565  0.0332  0.7821  0.0540  0.9454  0.0125
+XGBoost              0.8572  0.0231  0.8124  0.0376  0.9271  0.0182
+              Group  Texts  Exact match in Reddit (post or title)  Cosine >= 0.9 with a Reddit post  Cosine >= 0.8 with a Reddit post  Median max cosine
+         All tweets   1723                                     22                                 5                                10              0.284
+Reddit-style tweets     94                                      0                                 0                                 0              0.271
+       Other tweets   1629                                     22                                 5                                10              0.286
+                  Word list  Potential-suicide texts with no match  of
+    15 cue words (Table VI)                                    191 643
+External lexicon (21 terms)                                    485 643
+                                                            F1        Recall        Precision        Flagged share       
+                                                          mean    std   mean    std      mean    std          mean    std
+Rule                                                                                                                     
+15 cue words of Table VI (chosen after seeing the data)  0.800  0.026  0.703  0.036      0.93  0.017         0.282  0.014
+External lexicon                                         0.392  0.022  0.246  0.017      0.97  0.029         0.095  0.007
+                 Term  Texts  Labelled potential suicide
+             suicidal      8                           8
+              suicide     35                          34
+          kill myself     47                          43
+      my suicide note      3                           3
+          end my life      2                           2
+        never wake up      7                           7
+     not worth living      1                           1
+        sleep forever      3                           3
+          want to die     24                          24
+              be dead     12                          12
+better off without me      4                           4
+      tired of living     33                          33
+don't want to be here      1                           1
+            die alone      4                           4
+  go to sleep forever      1                           1
+       Tweets Logistic Regression  (1s)
+       Tweets Linear SVM           (1s)
+       Tweets Naive Bayes          (1s)
+       Tweets Random Forest        (19s)
+       Tweets XGBoost              (7s)
+ Reddit posts Logistic Regression  (25s)
+ Reddit posts Linear SVM           (28s)
+ Reddit posts Naive Bayes          (29s)
+ Reddit posts Random Forest        (226s)
+ Reddit posts XGBoost              (301s)
+Reddit titles Logistic Regression  (3s)
+Reddit titles Linear SVM           (3s)
+Reddit titles Naive Bayes          (3s)
+Reddit titles Random Forest        (136s)
+Reddit titles XGBoost              (42s)
+                                                          F1                                              Flagged share                                               Recall                                             
+Rule                                                 Default F1-optimal on source Oracle: flag true share       Default F1-optimal on source Oracle: flag true share Default F1-optimal on source Oracle: flag true share
+Train         Test               Model                                                                                                                                                                                   
+Reddit posts  Reddit test posts  Linear SVM            0.942                0.945                   0.945         0.457                0.468                   0.471   0.928                0.943                   0.945
+                                 Logistic Regression   0.942                0.943                   0.943         0.467                0.470                   0.471   0.938                0.943                   0.943
+                                 Naive Bayes           0.937                0.938                   0.935         0.463                0.459                   0.471   0.930                0.927                   0.935
+                                 Random Forest         0.927                0.928                   0.927         0.479                0.469                   0.472   0.936                0.926                   0.928
+                                 XGBoost               0.926                0.925                   0.926         0.460                0.466                   0.471   0.916                0.921                   0.926
+              Reddit test titles Linear SVM            0.780                0.797                   0.836         0.347                0.369                   0.471   0.677                0.711                   0.836
+                                 Logistic Regression   0.796                0.802                   0.824         0.371                0.380                   0.471   0.712                0.725                   0.824
+                                 Naive Bayes           0.845                0.847                   0.849         0.448                0.436                   0.471   0.825                0.816                   0.849
+                                 Random Forest         0.753                0.747                   0.772         0.390                0.379                   0.471   0.688                0.674                   0.772
+                                 XGBoost               0.668                0.679                   0.762         0.294                0.307                   0.471   0.543                0.561                   0.762
+              Tweets (all)       Linear SVM            0.805                0.813                   0.809         0.361                0.381                   0.373   0.792                0.821                   0.809
+                                 Logistic Regression   0.783                0.783                   0.782         0.369                0.378                   0.373   0.779                0.788                   0.782
+                                 Naive Bayes           0.812                0.813                   0.810         0.419                0.408                   0.373   0.862                0.851                   0.810
+                                 Random Forest         0.798                0.801                   0.795         0.447                0.436                   0.373   0.877                0.868                   0.795
+                                 XGBoost               0.809                0.813                   0.809         0.394                0.405                   0.373   0.832                0.848                   0.809
+Reddit titles Reddit test titles Linear SVM            0.855                0.863                   0.863         0.450                0.497                   0.490   0.837                0.888                   0.881
+                                 Logistic Regression   0.867                0.871                   0.865         0.479                0.484                   0.471   0.875                0.884                   0.865
+                                 Naive Bayes           0.859                0.868                   0.867         0.452                0.492                   0.488   0.842                0.889                   0.884
+                                 Random Forest         0.840                0.840                   0.832         0.483                0.485                   0.471   0.851                0.853                   0.832
+                                 XGBoost               0.789                0.820                   0.818         0.405                0.559                   0.556   0.734                0.897                   0.893
+              Tweets (all)       Linear SVM            0.741                0.704                   0.767         0.503                0.578                   0.373   0.869                0.897                   0.767
+                                 Logistic Regression   0.710                0.711                   0.731         0.518                0.525                   0.373   0.848                0.855                   0.731
+                                 Naive Bayes           0.741                0.714                   0.757         0.485                0.534                   0.373   0.852                0.868                   0.757
+                                 Random Forest         0.665                0.665                   0.666         0.553                0.555                   0.373   0.824                0.827                   0.666
+                                 XGBoost               0.712                0.632                   0.725         0.471                0.639                   0.373   0.806                0.857                   0.725
+Tweets        Reddit test posts  Linear SVM            0.767                0.769                   0.802         0.669                0.660                   0.471   0.928                0.924                   0.802
+                                 Logistic Regression   0.773                0.792                   0.810         0.663                0.605                   0.471   0.930                0.904                   0.810
+                                 Naive Bayes           0.852                0.851                   0.853         0.455                0.461                   0.471   0.838                0.842                   0.853
+                                 Random Forest         0.750                0.722                   0.770         0.628                0.742                   0.472   0.875                0.930                   0.772
+                                 XGBoost               0.716                0.711                   0.730         0.723                0.755                   0.471   0.908                0.926                   0.730
+              Reddit test titles Linear SVM            0.591                0.584                   0.660         0.316                0.305                   0.471   0.494                0.481                   0.660
+                                 Logistic Regression   0.602                0.559                   0.668         0.316                0.251                   0.471   0.504                0.429                   0.668
+                                 Naive Bayes           0.674                0.681                   0.705         0.361                0.375                   0.471   0.595                0.613                   0.705
+                                 Random Forest         0.390                0.506                   0.612         0.134                0.231                   0.472   0.251                0.377                   0.613
+                                 XGBoost               0.452                0.491                   0.654         0.194                0.229                   0.802   0.319                0.365                   0.884
+{'tweets': 1723, 'tweets_pos': 643, 'reddit_style': 94, 'reddit_posts': 15439, 'reddit_train': 12351, 'reddit_test': 3088, 'minutes': 34.0}
+zipped

@@ -1,0 +1,4 @@
+Cosine threshold,Pairs,Texts in a pair,Pairs with different labels,Pairs both potential suicide,Pairs involving a Reddit-style text,Mean share of test texts with a near-duplicate in training
+0.8,53,91,0,43,0,0.04159476463318727
+0.9,24,47,0,21,0,0.02128131670598809
+0.95,11,22,0,8,0,0.010058982136838557
