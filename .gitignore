@@ -2,3 +2,16 @@
 *.docx
 .ipynb_checkpoints/
 __pycache__/
+
+# Files that contain dataset texts: never publish
+PRIVATE_*
+**/PRIVATE_*
+
+# The datasets themselves
+Suicide_Ideation_Dataset*.csv
+Suicidal_Ideation_Detection_Reddit_Dataset*.csv
+Suicidal Ideation Detection Reddit Dataset*.csv
+
+# DistilBERT per-run caches
+results_revision_bert/runs/
+*.npz
