@@ -1,19 +1,19 @@
 # How Much Suicidal-Ideation Detection Accuracy Survives Leakage-Free and Cross-Dataset Evaluation?
 
-Code for the paper by **Sara Mohammed Meraj Zaki**.
+Code for the paper by **Sara Mohammed Meraj Zaki** (IEEE Access, under review; revised December 2026).
 
-Papers that use the public Kaggle *Suicidal Tweet Detection Dataset* (1,787 labelled tweets) often report accuracies above 95%. This repository re-runs that benchmark under stricter evaluation:
+The public Kaggle *Suicidal Tweet Detection Dataset* (1,787 labelled tweets) is used in several publications, some reporting accuracies above 95%. This repository re-runs that benchmark under stricter evaluation. The results describe this one benchmark; they are not a claim about suicidal-ideation detection in general.
 
-1. **Leakage.** Upsampling the minority class *before* the train/test split puts 69.9% of the suicidal test tweets into the training set and adds 0.04 to 0.11 to F1.
+1. **Leakage.** Upsampling the minority class *before* the train/test split puts about 70% of the suicidal test texts into the training set. In a controlled test, with folds, test texts and model settings held fixed, leaking 70% of the suicidal test texts into training adds 0.034 to 0.097 to F1 for the TF-IDF classifiers and 0.016 for DistilBERT.
 2. **Leakage-free comparison.** After removing duplicates and keeping all preprocessing inside the training folds (3 × 5-fold CV), the TF-IDF classifiers reach F1 0.86 to 0.87 and DistilBERT reaches 0.946.
-3. **Dataset artefacts.** Labels follow keywords (90% to 100% of texts containing words such as "die" or "hate" are labelled suicidal), and a rule that flags any of 20 learned words reaches F1 0.82. The suicidal class also contains 93 long, lower-case, unpunctuated posts that read like forum posts; the other class has only one.
-4. **Cross-dataset test.** Trained on the tweets and tested on 3,088 Reddit posts, the models reach F1 0.72 to 0.85, and only 0.39 to 0.68 on short Reddit titles.
+3. **Dataset properties.** Labels follow keywords (90% to 100% of texts containing words such as "die" or "hate" are labelled suicidal), and a rule that flags any of 20 learned words reaches F1 0.82. The suicidal class also contains 93 long, lower-case, unpunctuated texts that are unlikely to be ordinary tweets; the other class has only one. Removing them from training changes scores no more than removing the same number of random texts.
+4. **Cross-dataset test.** Trained on the tweets and tested on 3,088 Reddit posts, the models reach F1 0.72 to 0.85, and only 0.39 to 0.68 on short Reddit titles, which models trained on Reddit titles classify with F1 0.79 to 0.91.
 
 ## Main results
 
-Leakage-free repeated cross-validation (15 test folds, mean):
+Leakage-free repeated cross-validation (15 test folds, mean). AP = average precision (`average_precision_score`).
 
-| Model | F1 | Recall | PR-AUC | Suicidal tweets missed (of 643) |
+| Model | F1 | Recall | AP | Suicidal tweets missed (of 643, first repeat) |
 | --- | --- | --- | --- | --- |
 | DistilBERT | 0.946 | 0.955 | 0.986 | 25 |
 | Random forest | 0.860 | 0.785 | 0.947 | 133 |
@@ -23,22 +23,25 @@ Leakage-free repeated cross-validation (15 test folds, mean):
 | XGBoost | 0.863 | 0.818 | 0.929 | 121 |
 | *Keyword rule (any of top 20 words)* | *0.819* | *0.812* | – | – |
 
-![Leaky vs leakage-free F1](figures/Fig2_leaky_vs_leakage_free_F1.png)
+![Leaky vs leakage-free F1](figures/fig2_leakage_f1.png)
 
-![Cross-dataset PR-AUC](figures/Fig3_cross_dataset_PR_AUC.png)
+![Cross-dataset average precision](figures/fig3_cross_dataset_ap.png)
 
 ## Repository contents
 
-| Path | What it is | Paper |
-| --- | --- | --- |
-| `NLP_PartB_LeakageFree.ipynb` | Replicates the leaky upsample-then-split pipeline, then runs leakage-free repeated 5-fold CV for logistic regression, linear SVM, Naive Bayes, random forest, XGBoost and DistilBERT; statistical tests, ablations, top terms, error analysis | Tables I–V, XI; Figs. 1–2 |
-| `NLP_Notebook2_CrossDataset.ipynb` | Trains on tweets and tests on Reddit (full posts and titles), and the reverse | Tables IX–X; Fig. 3 |
-| `NLP_Notebook3_DatasetArtefacts.ipynb` | Non-tweet posts, cue-word label shares, keyword-rule baseline, all models without Reddit-style posts | Tables VI–VIII |
-| `figures/` | Paper figures in PNG format for viewing. TIFF versions are retained separately for journal submission. | Figs. 1–3 |
-| `results/` | Output tables written by the notebooks | – |
-| `requirements.txt` | Python packages | – |
+| Path | What it is |
+| --- | --- |
+| `NLP_PartB_LeakageFree.ipynb` | Replicates the leaky upsample-then-split pipeline, then runs leakage-free repeated 5-fold CV for logistic regression, linear SVM, Naive Bayes, random forest, XGBoost and DistilBERT; ablations, top terms, error analysis |
+| `NLP_Notebook2_CrossDataset.ipynb` | Trains on tweets and tests on Reddit (full posts and titles), and the reverse |
+| `NLP_Notebook3_DatasetArtefacts.ipynb` | Reddit-style texts, cue-word label shares, keyword-rule baseline |
+| `notebooks/NLP_Notebook4_Revision_TFIDF.ipynb` | Revision experiments for the TF-IDF models: controlled leakage, threshold sensitivity, Reddit-style removal with a matched random-removal control, near-duplicate checks, external lexicon, cross-dataset scores for bootstrap intervals, corrected resampled t-tests |
+| `notebooks/NLP_Notebook5_Revision_DistilBERT.ipynb` | The same revision experiments for DistilBERT, plus 512-token and Reddit-title models |
+| `figures/` | Paper figures (PNG) |
+| `results/` | Output files written by the notebooks (scores and labels only) |
+| `README_REVISION.md` | Details of the revision notebooks and results |
+| `requirements.txt` | Python packages |
 
-The notebooks are saved with their outputs, so every number in the paper can be checked without re-running them.
+The notebooks are saved with their outputs, so the numbers in the paper can be checked without re-running them.
 
 ## Data (not included)
 
@@ -54,7 +57,7 @@ Neither dataset is redistributed here. Download them from the original sources a
 **Google Colab (recommended, used for the paper)**
 
 1. Open a notebook in Colab and choose *Runtime → Change runtime type → T4 GPU*.
-2. Upload the dataset file(s) with the Files panel. NLP_PartB_LeakageFree.ipynb and NLP_Notebook3_DatasetArtefacts.ipynb need the tweet file; NLP_Notebook2_CrossDataset.ipynb needs both datasets.
+2. Upload the dataset file(s) with the Files panel. NLP_PartB_LeakageFree.ipynb and NLP_Notebook3_DatasetArtefacts.ipynb need the tweet file; the other notebooks need both datasets.
 3. Run all cells. Results are saved to a `results_*` folder and downloaded as a zip.
 
 **Locally**
@@ -65,19 +68,18 @@ python -m nltk.downloader stopwords wordnet omw-1.4
 jupyter notebook
 ```
 
-Skip the last cell of each notebook (Colab download). DistilBERT needs a GPU to finish in reasonable time; set `RUN_BERT = False` to run only the classical models.
-
-On a Colab T4 each notebook finishes in roughly 15 to 30 minutes.
+Skip the last cell of each notebook (Colab download). DistilBERT needs a GPU to finish in reasonable time; set `RUN_BERT = False` to run only the classical models. Notebook 4 runs on a CPU in about 25 minutes; Notebook 5 needs a GPU (about 2.5 hours on a T4).
 
 ## Reproducibility
 
 - All random seeds are fixed at 42. Every model is scored on the same 15 outer folds.
-- TF-IDF fitting, chi-square selection and hyperparameter search (inner 3-fold CV on PR-AUC) all happen inside each training fold.
+- TF-IDF fitting, chi-square selection and hyperparameter search (inner 3-fold CV on AP) all happen inside each training fold.
+- Use scikit-learn 1.6.1 (pinned in `requirements.txt`): newer versions give slightly different random-forest results.
 - DistilBERT results can vary slightly between GPU runs.
 
 ## Ethics
 
-Both datasets are public and de-identified. This repository contains no tweets or posts. The notebooks write two files that do contain texts, `PRIVATE_errors_for_manual_review.csv` and `PRIVATE_label_audit_sample.csv`; `.gitignore` excludes them, and they must not be shared.
+Both datasets are public and de-identified. This repository contains no tweets or posts. Some notebooks write files that do contain texts, named `PRIVATE_*` (for example `PRIVATE_errors_for_manual_review.csv`); `.gitignore` excludes them, and they must not be shared.
 
 The models here are research artefacts. Do not use them to screen real people.
 
@@ -89,7 +91,7 @@ If you use this code, please cite the paper (details will be added on publicatio
 
 ```
 S. M. M. Zaki, "How Much Suicidal-Ideation Detection Accuracy Survives Leakage-Free and
-Cross-Dataset Evaluation? Evidence from a Public Twitter Benchmark," under review, 2026.
+Cross-Dataset Evaluation? A Case Study of One Public Twitter Benchmark," IEEE Access, under review, 2026.
 ```
 
 ## License
