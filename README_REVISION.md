@@ -18,7 +18,7 @@ third decimal place. The manuscript (Section IV-J) says which tables use which r
 
 ## Data (not included)
 
-Download both files from Kaggle and put them next to the notebooks:
+Download both files from their original sources (the tweets from Kaggle, the Reddit posts from Mendeley Data; links in README.md) and put them next to the notebooks:
 
 - Suicidal Tweet Detection Dataset: `Suicide_Ideation_Dataset(Twitter-based).csv`
 - Suicidal Ideation Detection Reddit Dataset: `Suicidal_Ideation_Detection_Reddit_Dataset-Version_2.csv`
