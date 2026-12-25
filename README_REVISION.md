@@ -31,6 +31,9 @@ The repository holds no tweet or post texts. The data files are listed in `.giti
 contain scores, labels and row numbers only. `results_revision_classical/run_log.txt` is the printed
 output of the Notebook 4 run.
 
+`results/label_audit/` holds the answers of the two annotators (row numbers and answers only) and
+`label_audit.py`, which computes Cohen's kappa, the label-noise estimate and Table XV.
+
 ## Figures
 
 `figures/fig2_leakage_f1.png` and `figures/fig3_cross_dataset_ap.png` are Figs. 2 and 3 of the

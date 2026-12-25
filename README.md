@@ -7,7 +7,8 @@ The public Kaggle *Suicidal Tweet Detection Dataset* (1,787 labelled tweets) is 
 1. **Leakage.** Upsampling the minority class *before* the train/test split puts about 70% of the suicidal test texts into the training set. In a controlled test, with folds, test texts and model settings held fixed, leaking 70% of the suicidal test texts into training adds 0.034 to 0.097 to F1 for the TF-IDF classifiers and 0.016 for DistilBERT.
 2. **Leakage-free comparison.** After removing duplicates and keeping all preprocessing inside the training folds (3 × 5-fold CV), the TF-IDF classifiers reach F1 0.86 to 0.87 and DistilBERT reaches 0.946.
 3. **Dataset properties.** Labels follow keywords (90% to 100% of texts containing words such as "die" or "hate" are labelled suicidal), and a rule that flags any of 20 learned words reaches F1 0.82. The suicidal class also contains 93 long, lower-case, unpunctuated texts that are unlikely to be ordinary tweets; the other class has only one. Removing them from training changes scores no more than removing the same number of random texts.
-4. **Cross-dataset test.** Trained on the tweets and tested on 3,088 Reddit posts, the models reach F1 0.72 to 0.85, and only 0.39 to 0.68 on short Reddit titles, which models trained on Reddit titles classify with F1 0.79 to 0.92.
+4. **Label audit.** Two independent annotators labelled 150 random tweets (Cohen's kappa 0.90). Both judged 56% of the tweets labelled suicidal to express no suicidal ideation, and none of the tweets labelled not suicidal to express it.
+5. **Cross-dataset test.** Trained on the tweets and tested on 3,088 Reddit posts, the models reach F1 0.72 to 0.85, and only 0.39 to 0.68 on short Reddit titles, which models trained on Reddit titles classify with F1 0.79 to 0.92.
 
 ## Main results
 
@@ -38,6 +39,7 @@ Leakage-free repeated cross-validation (15 test folds, mean). AP = average preci
 | `notebooks/NLP_Notebook5_Revision_DistilBERT.ipynb` | The same revision experiments for DistilBERT, plus 512-token and Reddit-title models |
 | `figures/` | Paper figures (PNG) |
 | `results/` | Output files written by the notebooks (scores and labels only) |
+| `results/label_audit/` | Anonymised answers of the two annotators (row numbers and answers, no texts) and the script that computes the agreement and Table XV |
 | `README_REVISION.md` | Details of the revision notebooks and results |
 | `requirements.txt` | Python packages |
 
