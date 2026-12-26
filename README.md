@@ -1,4 +1,4 @@
-# How Much Suicidal-Ideation Detection Accuracy Survives Leakage-Free and Cross-Dataset Evaluation?
+# How Much Suicidal-Ideation Detection Accuracy Survives Leakage-Free and Cross-Dataset Evaluation? A Case Study of One Public Twitter Benchmark
 
 Code for the paper by **Sara Mohammed Meraj Zaki** (IEEE Access, under review; revised December 2026).
 
@@ -50,9 +50,11 @@ The notebooks are saved with their outputs, so the numbers in the paper can be c
 Neither dataset is redistributed here. Download them from the original sources and save them with these exact file names:
 
 - **Suicidal Tweet Detection Dataset**, Kaggle: https://www.kaggle.com/datasets/aunanya875/suicidal-tweet-detection-dataset
-  Save as `Suicide_Ideation_Dataset(Twitter-based).csv`.
+  Accessed 11 October 2026. A Kaggle account may be needed to download it. Save as `Suicide_Ideation_Dataset(Twitter-based).csv`.
+  Check: 1,787 rows, 660 "Potential Suicide post" and 1,127 "Not Suicide post".
 - **Suicidal Ideation Detection Reddit Dataset, Version 2** (Mafi & Alam, 2023), Mendeley Data: https://doi.org/10.17632/z8s6w86tr3.2
-  Save as `Suicidal_Ideation_Detection_Reddit_Dataset-Version_2.csv`.
+  Published 17 November 2023, licence CC BY 4.0. Save as `Suicidal_Ideation_Detection_Reddit_Dataset-Version_2.csv`.
+  Check: 15,477 rows.
 
 ## How to run
 
@@ -77,6 +79,7 @@ Skip the last cell of each notebook (Colab download). DistilBERT needs a GPU to 
 - All random seeds are fixed at 42. Every model is scored on the same 15 outer folds.
 - TF-IDF fitting, chi-square selection and hyperparameter search (inner 3-fold CV on AP) all happen inside each training fold.
 - Use scikit-learn 1.6.1 (pinned in `requirements.txt`): newer versions give slightly different random-forest results.
+- The DistilBERT notebooks ran on Colab T4 GPUs with PyTorch 2.11.0 (notebooks 1 to 3) and 2.14.1 (Notebook 5). Versions of the other packages were not recorded.
 - DistilBERT results can vary slightly between GPU runs.
 
 ## Ethics
